@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerMind AI - Professional Assessment</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    :root {
+        --primary-blue: #0052cc;
+        --bg-light: #f8fbff;
+        --white: #ffffff;
+        --text-main: #1e293b;
+        --text-sub: #64748b;
+        --border: #e2e8f0;
+        --success: #22c55e;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+
+    /* NAVBAR */
+    .navbar {
+        display:flex; align-items:center; justify-content:space-between;
+        background: var(--white); padding:15px 40px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        position: sticky; top: 0; z-index: 1000;
+    }
+    .navbar-left { display:flex; align-items:center; gap:12px; }
+    .navbar-left img { height:35px; background: var(--primary-blue); border-radius:8px; padding: 5px; }
+    .navbar-left span { font-size:18px; font-weight:800; color: var(--primary-blue); }
+
+    /* HEADER */
+    .header { text-align:center; margin:40px 0; padding: 0 20px; }
+    .badge { display:inline-block; padding:6px 16px; border-radius:20px; background: #eef2ff; color: var(--primary-blue); font-size:12px; font-weight: 700; margin-bottom:15px; }
+    .header h1 { font-size:36px; font-weight: 800; color: #0f172a; }
+
+    /* GRID - Updated to fit 4 cards better */
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:25px; margin:0 40px 50px 40px; }
+
+    /* CARD DESIGN */
+    .card { background: var(--white); border: 1px solid var(--border); border-radius:20px; padding:25px; transition:.3s; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); display: flex; flex-direction: column; }
+    .card:hover { border-color: var(--primary-blue); transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0, 82, 204, 0.08); }
+    .card-header { display:flex; align-items:center; gap:15px; margin-bottom:10px; }
+    .icon { width:40px; height:40px; border-radius:10px; background: var(--primary-blue); color: white; display:flex; align-items:center; justify-content:center; font-size:18px; }
+    
+    .card p { color: var(--text-sub); font-size: 13px; margin-bottom: 15px; flex-grow: 1; }
+    .match-tag { color: var(--primary-blue); font-weight: 800; font-size: 13px; display: block; margin-bottom: 5px; }
+    .progress { height:8px; background: #f1f5f9; border-radius:20px; overflow:hidden; margin-bottom: 20px; }
+    .progress-bar { height:100%; background: var(--primary-blue); transition: 0.5s; }
+
+    .btn-select { width:100%; padding:12px; border-radius:10px; border: 2px solid var(--primary-blue); background:transparent; color: var(--primary-blue); cursor:pointer; font-weight: 800; transition: .3s; }
+    .btn-select:hover { background: var(--primary-blue); color: white; }
+
+    /* ASSESSMENT SECTION */
+    #assessment { display:none; max-width: 700px; margin: 40px auto; padding: 0 20px; }
+    .question-card { background: var(--white); border-radius: 24px; padding: 35px; box-shadow: 0 10px 40px rgba(0,0,0,0.04); border: 1px solid var(--border); }
+    
+    .options { display: flex; flex-direction: column; gap: 12px; margin: 25px 0; }
+    .options label { 
+        display:flex; align-items:center; padding:18px 25px; 
+        border: 2px solid var(--border); border-radius:15px; 
+        cursor:pointer; transition:.2s; background: var(--white); 
+        font-weight: 700; font-size: 15px;
+    }
+    .options label:hover { border-color: var(--primary-blue); background: #f8faff; }
+    .options input { display: none; }
+    .options label.selected { background: var(--primary-blue); color: white; border-color: var(--primary-blue); }
+
+    .nav-buttons { display: flex; gap: 15px; margin-top: 25px; }
+    .btn-next { background: var(--primary-blue); color: white; border: none; flex: 2; padding: 15px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 16px; }
+    .btn-back { background: #f1f5f9; color: var(--text-sub); border: none; flex: 1; border-radius: 12px; cursor: pointer; font-weight: 600; }
+
+    /* RESULT DESIGN */
+    .result-content { text-align: center; }
+    .score-circle { width: 140px; height: 140px; border-radius: 50%; background: var(--primary-blue); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 25px; font-size: 36px; font-weight: 800; }
+    .advice-box { background: #f0fdf4; border-left: 5px solid var(--success); padding: 20px; border-radius: 12px; margin: 25px 0; text-align: left; }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="navbar-left">
+    <img src="C:\Users\User1\Desktop\لو.png" alt="Logo">
+    <span>CareerMind AI</span>
+  </div>
+</div>
+
+<div id="careerContainer">
+    <div class="header">
+        <div class="badge">Assessment Center</div>
+        <h1>Pick Your Career Path</h1>
+    </div>
+    <div class="grid">
+        <div class="card">
+            <div class="card-header"><div class="icon"><i class="fas fa-code"></i></div><h3>Software Engineer</h3></div>
+            <p>Develop and maintain complex software systems and applications.</p>
+            <span class="match-tag">Match Score 92%</span>
+            <div class="progress"><div class="progress-bar" style="width:92%"></div></div>
+            <button class="btn-select" onclick="startAssessment('Software Engineer')">Select Career Path →</button>
+        </div>
+        <div class="card">
+            <div class="card-header"><div class="icon"><i class="fas fa-brain"></i></div><h3>Data Scientist</h3></div>
+            <p>Analyze complex data to provide actionable business insights.</p>
+            <span class="match-tag">Match Score 85%</span>
+            <div class="progress"><div class="progress-bar" style="width:85%"></div></div>
+            <button class="btn-select" onclick="startAssessment('Data Scientist')">Select Career Path →</button>
+        </div>
+        <div class="card">
+            <div class="card-header"><div class="icon"><i class="fas fa-bezier-curve"></i></div><h3>UX Designer</h3></div>
+            <p>Create user-centered designs and intuitive digital experiences.</p>
+            <span class="match-tag">Match Score 78%</span>
+            <div class="progress"><div class="progress-bar" style="width:78%"></div></div>
+            <button class="btn-select" onclick="startAssessment('UX Designer')">Select Career Path →</button>
+        </div>
+        <div class="card">
+            <div class="card-header"><div class="icon"><i class="fas fa-box"></i></div><h3>Product Manager</h3></div>
+            <p>Lead product development from conception to launch.</p>
+            <span class="match-tag">Match Score 78%</span>
+            <div class="progress"><div class="progress-bar" style="width:78%"></div></div>
+            <button class="btn-select" onclick="startAssessment('Product Manager')">Select Career Path →</button>
+        </div>
+    </div>
+</div>
+
+<div id="assessment">
+    <div id="questionArea"></div>
+    <div class="nav-buttons" id="navBtns">
+        <button class="btn-back" onclick="goBack()">Back</button>
+        <button id="nextBtn" class="btn-next" onclick="nextQuestion()">Next Question →</button>
+    </div>
+</div>
+
+<script>
+const allQuestions = {
+    "Software Engineer": [
+        {q: "Which tool is best for version control?", opts: ["Git", "Docker", "NPM", "Webpack"], correct: 0},
+        {q: "How do you handle async operations in JS?", opts: ["Callbacks", "Promises", "Async/Await", "All of them"], correct: 3},
+        {q: "What is the purpose of React Hooks?", opts: ["Styling", "State Management", "Database", "Routing"], correct: 1},
+        {q: "Which tag links a CSS file?", opts: ["<script>", "<style>", "<link>", "<css>"], correct: 2},
+        {q: "What does API stand for?", opts: ["Application Programming Interface", "Auto Program Info", "App Process Integration", "None"], correct: 0}
+    ],
+    "Data Scientist": [
+        {q: "Which library is used for data arrays?", opts: ["Pandas", "NumPy", "Matplotlib", "Request"], correct: 1},
+        {q: "What type of learning uses labeled data?", opts: ["Unsupervised", "Reinforcement", "Supervised", "Deep Learning"], correct: 2},
+        {q: "Which language is most used in Data Science?", opts: ["Python", "PHP", "Java", "C++"], correct: 0},
+        {q: "What is a 'Mean' in statistics?", opts: ["Middle value", "Most frequent", "Average", "Difference"], correct: 2},
+        {q: "What is the primary tool for Big Data?", opts: ["Excel", "Hadoop", "Word", "Figma"], correct: 1}
+    ],
+    "UX Designer": [
+        {q: "Which tool is best for UI design?", opts: ["Figma", "VS Code", "Excel", "Postman"], correct: 0},
+        {q: "What is the first stage of Design Thinking?", opts: ["Ideate", "Prototype", "Empathize", "Define"], correct: 2},
+        {q: "What does 'UI' stand for?", opts: ["User Interface", "User Integration", "User Internal", "Unique Icon"], correct: 0},
+        {q: "What is a Wireframe?", opts: ["Final UI", "Design Layout Sketch", "Color Palette", "Coding Framework"], correct: 1},
+        {q: "Which contrast ratio is minimum for accessibility?", opts: ["2:1", "4.5:1", "10:1", "1:1"], correct: 1}
+    ],
+    "Product Manager": [
+        {q: "What is the primary goal of an MVP?", opts: ["Build full features", "Test market with minimum effort", "Fix bugs", "Hire more staff"], correct: 1},
+        {q: "What does KPI stand for?", opts: ["Key Product Index", "Key Performance Indicator", "Knowledge Process Info", "Keep Product Important"], correct: 1},
+        {q: "Which methodology uses 'Sprints'?", opts: ["Waterfall", "Agile/Scrum", "Linear", "V-Model"], correct: 1},
+        {q: "What is 'Product Backlog'?", opts: ["A list of features to build", "A list of past products", "A server error", "A financial report"], correct: 0},
+        {q: "Who is the primary focus of a Product Manager?", opts: ["The Developer", "The Investor", "The User", "The Competitor"], correct: 2}
+    ]
+};
+
+let questions = [];
+let currentIndex = 0;
+let userAnswers = [];
+let currentCareer = "";
+
+function startAssessment(path) {
+    currentCareer = path;
+    questions = allQuestions[path];
+    currentIndex = 0;
+    userAnswers = new Array(questions.length).fill(null);
+    document.getElementById("careerContainer").style.display = "none";
+    document.getElementById("assessment").style.display = "block";
+    showQuestion();
+}
+
+function showQuestion() {
+    const q = questions[currentIndex];
+    const area = document.getElementById("questionArea");
+    let optionsHtml = q.opts.map((opt, i) => `
+        <label class="${userAnswers[currentIndex] === i ? 'selected' : ''}" onclick="selectOption(this, ${i})">
+            <input type="radio" name="answer" ${userAnswers[currentIndex] === i ? 'checked' : ''}> ${opt}
+        </label>
+    `).join('');
+
+    area.innerHTML = `
+        <div class="question-card">
+            <p style="color:var(--primary-blue); font-weight:800; font-size:12px; margin-bottom:10px;">QUESTION ${currentIndex + 1} OF ${questions.length}</p>
+            <h3 style="margin-bottom: 25px; font-size: 22px;">${q.q}</h3>
+            <div class="options">${optionsHtml}</div>
+        </div>
+    `;
+    document.getElementById("nextBtn").innerText = currentIndex === questions.length - 1 ? "Finish Results" : "Next Question →";
+}
+
+function selectOption(el, index) {
+    document.querySelectorAll('.options label').forEach(l => l.classList.remove('selected'));
+    el.classList.add('selected');
+    userAnswers[currentIndex] = index;
+}
+
+function nextQuestion() {
+    if (userAnswers[currentIndex] === null) { alert("Please select an answer!"); return; }
+    if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        showQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function goBack() {
+    if (currentIndex > 0) {
+        currentIndex--;
+        showQuestion();
+    } else {
+        document.getElementById("careerContainer").style.display = "block";
+        document.getElementById("assessment").style.display = "none";
+    }
+}
+
+function showResult() {
+    let score = 0;
+    userAnswers.forEach((ans, i) => { if(ans === questions[i].correct) score++; });
+    const percent = Math.round((score / questions.length) * 100);
+    const area = document.getElementById("questionArea");
+    document.getElementById("navBtns").style.display = "none";
+
+    area.innerHTML = `
+        <div class="question-card result-content">
+            <div class="score-circle">${percent}%</div>
+            <h2>Well Done!</h2>
+            <div class="advice-box">
+                <strong>AI Insight:</strong> 
+                <p>${percent >= 60 ? "Great potential for " + currentCareer + "!" : "Keep learning to master " + currentCareer + "."}</p>
+            </div>
+            <button class="btn-select" onclick="location.reload()" style="background:var(--primary-blue); color:white; max-width:200px; margin-top:20px;">Return to Menu</button>
+        </div>
+    `;
+}
+</script>
+</body>
+</html>

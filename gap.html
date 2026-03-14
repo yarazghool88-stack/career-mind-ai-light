@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerMind AI</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f4f8ff;
+color:#0a2540;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 60px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo{
+font-size:20px;
+font-weight:bold;
+color:#0a66ff;
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#444;
+font-weight:500;
+}
+
+.nav-links a:hover{
+color:#0a66ff;
+}
+
+/* HEADER */
+
+.header{
+text-align:center;
+padding:50px 20px;
+}
+
+.header h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.header p{
+color:#666;
+}
+
+/* MAIN GRID */
+
+.container{
+width:1200px;
+margin:auto;
+display:grid;
+grid-template-columns:350px 1fr;
+gap:25px;
+padding-bottom:50px;
+}
+
+/* CARDS */
+
+.card{
+background:white;
+border-radius:12px;
+padding:25px;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+margin-bottom:20px;
+}
+
+.card h3{
+margin-bottom:15px;
+}
+
+/* PROGRESS BAR */
+
+.progress{
+background:#e5edff;
+height:10px;
+border-radius:20px;
+margin:10px 0;
+overflow:hidden;
+}
+
+.progress span{
+display:block;
+height:100%;
+background:#0a66ff;
+}
+
+/* SKILLS */
+
+.skill{
+margin-bottom:18px;
+}
+
+.skill-title{
+display:flex;
+justify-content:space-between;
+font-size:14px;
+}
+
+/* ROADMAP */
+
+.roadmap{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.course{
+background:white;
+border-radius:12px;
+padding:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+transition:0.3s;
+}
+
+.course:hover{
+transform:translateY(-4px);
+}
+
+.course h4{
+margin-bottom:10px;
+}
+
+.course p{
+font-size:14px;
+color:#777;
+margin-bottom:15px;
+}
+
+.button{
+background:#0a66ff;
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.button:hover{
+background:#084ec9;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+.container{
+grid-template-columns:1fr;
+width:90%;
+}
+
+.roadmap{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">CareerMind AI</div>
+
+<div class="nav-links">
+<a href="#">CV Analysis</a>
+<a href="#">Career Path</a>
+<a href="#">Skill Gap</a>
+<a href="#">Interview</a>
+<a href="#">Dashboard</a>
+</div>
+
+</div>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<h1>Skill Gap Analysis</h1>
+
+<p>Your personalized roadmap to becoming a successful professional</p>
+
+</div>
+
+
+<div class="container">
+
+<!-- LEFT SIDE -->
+
+<div>
+
+<div class="card">
+
+<h3>Skills Overview</h3>
+
+<p>Skills Match</p>
+
+<div class="progress">
+<span style="width:60%"></span>
+</div>
+
+<p>Your Skills: 6</p>
+<p>Skills to Learn: 4</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Skill Gap Analysis</h3>
+
+<div class="skill">
+<div class="skill-title">
+<span>System Design</span>
+<span>30%</span>
+</div>
+<div class="progress">
+<span style="width:30%"></span>
+</div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+<span>Cloud / AWS</span>
+<span>20%</span>
+</div>
+<div class="progress">
+<span style="width:20%"></span>
+</div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+<span>Architecture</span>
+<span>25%</span>
+</div>
+<div class="progress">
+<span style="width:25%"></span>
+</div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+<span>Leadership</span>
+<span>40%</span>
+</div>
+<div class="progress">
+<span style="width:40%"></span>
+</div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+<span>Testing</span>
+<span>50%</span>
+</div>
+<div class="progress">
+<span style="width:50%"></span>
+</div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- RIGHT SIDE -->
+
+<div>
+
+<div class="card">
+
+<h3>Learning Roadmap</h3>
+
+<div class="roadmap">
+
+<div class="course">
+
+<h4>Advanced JavaScript Fundamentals</h4>
+
+<p>10 hours • Coursera</p>
+
+<button class="button">Start Learning</button>
+
+</div>
+
+
+<div class="course">
+
+<h4>System Design Basics</h4>
+
+<p>8 hours • Udemy</p>
+
+<button class="button">Start Learning</button>
+
+</div>
+
+
+<div class="course">
+
+<h4>React Advanced Patterns</h4>
+
+<p>12 hours • Frontend Masters</p>
+
+<button class="button">Start Learning</button>
+
+</div>
+
+
+<div class="course">
+
+<h4>Build a Full-Stack App</h4>
+
+<p>20 hours • Project</p>
+
+<button class="button">Start Learning</button>
+
+</div>
+
+
+<div class="course">
+
+<h4>Cloud Architecture Fundamentals</h4>
+
+<p>15 hours • AWS Training</p>
+
+<button class="button">Start Learning</button>
+
+</div>
+
+
+<div class="course">
+
+<h4>AWS Certified Developer</h4>
+
+<p>40 hours • Certification</p>
+
+<button class="button">Start Learning</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.querySelectorAll(".button").forEach(btn=>{
+btn.onclick=()=>{
+alert("Course Started 🚀")
+}
+})
+
+</script>
+
+</body>
+</html>

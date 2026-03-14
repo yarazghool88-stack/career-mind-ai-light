@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerMind AI - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0052cc;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background-color: #f0f4f8;
+        }
+
+        .hero-container {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            background-image: url("image homee.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center; 
+        }
+
+        .content-box {
+            position: relative;
+            z-index: 10;
+            width: 50%; 
+            margin-left: 5%; 
+            display: flex;
+            flex-direction: column;
+            
+            /* تم التعديل لتوسيط المحتوى */
+            align-items: center; 
+            text-align: center; 
+            
+            padding: 30px;
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-img {
+            width: 55px;
+            height: auto;
+        }
+
+        .brand-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .main-title {
+            font-size: 4.2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            text-transform: capitalize;
+            letter-spacing: -1px;
+        }
+
+        .txt-black { color: #000000; }
+        .txt-blue { color: var(--primary-blue); }
+
+        .description {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 3.5rem;
+            max-width: 550px;
+            font-weight: 600;
+            color: #000000; 
+        }
+
+        .btn-start {
+            display: inline-block;
+            padding: 20px 65px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0052cc 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            box-shadow: 0 12px 30px rgba(0, 82, 204, 0.4);
+            transition: var(--transition);
+            border: 5px solid #ffffff; 
+            position: relative;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 18px 35px rgba(0, 82, 204, 0.5);
+            filter: brightness(1.1);
+        }
+
+        @media (max-width: 1200px) {
+            .main-title { font-size: 3.2rem; }
+            .content-box { width: 90%; margin-left: 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-container">
+        <div class="content-box">
+            
+            <div class="brand-container">
+                <img src="C:\Users\User1\Downloads\WhatsApp Image 2026-03-14 at 10.31.14 PM.jpeg"alt="Logo" class="logo-img">
+                <div class="brand-name">
+                    <span class="txt-blue">Career</span><span class="txt-black">Mind</span> <span class="txt-blue">AI</span>
+                </div>
+            </div>
+
+            <h1 class="main-title">
+                <span class="txt-blue">Unlock</span> <span class="txt-black">Your Potential</span> <br>
+                <span class="txt-blue">&</span> <span class="txt-black">Elevate Your</span> <span class="txt-blue">Skills</span>
+            </h1>
+
+            <p class="description">
+                Empower your professional journey with AI-driven insights. 
+                Discover unlimited opportunities and master the skills of tomorrow, today.
+            </p>
+
+            <a href="#" class="btn-start">START NOW</a>
+        </div>
+    </section>
+
+</body>
+</html>
